@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Playlists — Layout Option B (v3)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif;
+    background: #f0efeb;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 20px 56px;
+    min-height: 100vh;
+  }
+
+  .frame { width: 1100px; display: flex; flex-direction: column; gap: 22px; }
+
+  .label-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #1a1a1a;
+    color: #fec62e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    align-self: flex-start;
+  }
+
+  /* ── Shell ── */
+  .shell {
+    background: #f4f3ef;
+    border-radius: 16px;
+    border: 1px solid rgba(54,57,61,0.14);
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .accent-bar { height: 3px; background: #fec62e; }
+  .shell-body { display: flex; height: 960px; }
+
+  /* Nav */
+  .nav {
+    width: 64px; background: #f9f9f7;
+    border-right: 1px solid rgba(54,57,61,0.08);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 10px 0; gap: 4px; flex-shrink: 0;
+  }
+  .nav-logo { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; color: #1a1a1a; }
+  .nav-dot { width: 36px; height: 36px; border-radius: 9px; background: rgba(54,57,61,0.06); display: flex; align-items: center; justify-content: center; }
+  .nav-dot--active { background: rgba(54,57,61,0.11); }
+  .dot-icon { width: 17px; height: 13px; border-radius: 3px; background: rgba(54,57,61,0.28); }
+  .nav-dot--active .dot-icon { background: #fec62e; }
+
+  /* Main */
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+  .topbar {
+    height: 50px; background: #f9f9f7;
+    border-bottom: 1px solid rgba(54,57,61,0.10);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px; flex-shrink: 0;
+  }
+  .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #636568; font-weight: 500; }
+  .breadcrumb-sep { color: #c8c5bc; }
+  .breadcrumb-active { color: #1a1a1a; font-weight: 600; }
+  .topbar-right { display: flex; gap: 4px; }
+  .topbar-btn { width: 32px; height: 32px; border-radius: 8px; background: rgba(54,57,61,0.06); }
+
+  /* Content column — scrollable */
+  .content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+
+  /* ─── TWO-PANE ROW ─────────────────────────────────── */
+  .twopane { display: flex; flex: 0 0 430px; border-bottom: 2px solid rgba(54,57,61,0.10); }
+
+  /* Catalog */
+  .catalog-pane {
+    flex: 1; min-width: 0; display: flex; flex-direction: column;
+    border-right: 1px solid rgba(54,57,61,0.10); overflow: hidden;
+  }
+  .catalog-search-area {
+    padding: 14px 18px 10px; border-bottom: 1px solid rgba(54,57,61,0.08);
+    display: flex; flex-direction: column; gap: 9px; flex-shrink: 0;
+    background: #f9f9f7;
+  }
+  .catalog-title-row { display: flex; align-items: center; justify-content: space-between; }
+  .catalog-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9e9a91; }
+  .catalog-count { font-size: 11px; font-weight: 700; color: #636568; background: rgba(54,57,61,0.08); padding: 2px 9px; border-radius: 100px; }
+
+  .search-bar {
+    height: 34px; background: #fff; border: 1px solid rgba(54,57,61,0.18);
+    border-radius: 9px; display: flex; align-items: center; padding: 0 12px; gap: 8px;
+  }
+  .search-icon { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #9e9a91; flex-shrink: 0; position: relative; }
+  .search-icon::after { content: ''; position: absolute; width: 4px; height: 2px; background: #9e9a91; bottom: -3px; right: -3px; border-radius: 1px; transform: rotate(45deg); }
+  .search-placeholder { font-size: 11.5px; color: #9e9a91; }
+
+  .filter-group { display: flex; flex-direction: column; gap: 6px; }
+  .filter-row { display: flex; align-items: center; gap: 7px; }
+  .filter-row-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #9e9a91; white-space: nowrap; min-width: 58px; }
+
+  .chip { height: 24px; padding: 0 10px; border-radius: 100px; font-size: 11px; font-weight: 600; display: flex; align-items: center; cursor: pointer; }
+  .chip--default { background: rgba(54,57,61,0.07); color: #636568; }
+  .chip--active  { background: #1a1a1a; color: #fff; }
+  .chip--taser   { border: 1px solid rgba(22,90,138,0.30); color: #165a8a; background: rgba(22,90,138,0.06); }
+  .chip--handgun { border: 1px solid rgba(54,57,61,0.28); color: #636568; background: transparent; }
+  .chip--rifle   { border: 1px solid rgba(122,77,0,0.28); color: #7a4d00; background: rgba(122,77,0,0.04); }
+
+  /* Scenario list */
+  .scenario-list { flex: 1; overflow-y: auto; }
+  .scenario-row { display: flex; align-items: flex-start; padding: 10px 18px; gap: 12px; border-bottom: 1px solid rgba(54,57,61,0.07); cursor: pointer; }
+  .scenario-row:hover { background: rgba(54,57,61,0.03); }
+  .scenario-row--added { opacity: 0.5; }
+  .scenario-row-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .scenario-row-name { font-size: 12.5px; font-weight: 600; color: #1a1a1a; }
+  .scenario-row-desc { font-size: 11px; color: #636568; line-height: 1.4; }
+  .scenario-row-tags { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+  .scenario-row-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; padding-top: 1px; }
+  .scenario-duration { font-size: 11px; color: #9e9a91; font-weight: 500; }
+
+  .badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 100px; white-space: nowrap; }
+  .badge--blue   { background: rgba(22,90,138,0.10); color: #165a8a; }
+  .badge--green  { background: rgba(46,94,24,0.10);  color: #2e5e18; }
+  .badge--orange { background: rgba(122,77,0,0.10);  color: #7a4d00; }
+  .badge--gray   { background: rgba(54,57,61,0.08);  color: #636568; }
+
+  .weapon-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 100px; white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; border: 1px solid currentColor; }
+  .weapon-badge--taser   { color: #165a8a; border-color: rgba(22,90,138,0.30); background: rgba(22,90,138,0.04); }
+  .weapon-badge--handgun { color: #636568; border-color: rgba(54,57,61,0.28); background: rgba(54,57,61,0.03); }
+  .weapon-badge--rifle   { color: #7a4d00; border-color: rgba(122,77,0,0.28); background: rgba(122,77,0,0.04); }
+
+  .add-pill { height: 22px; padding: 0 9px; border-radius: 100px; font-size: 10.5px; font-weight: 700; display: flex; align-items: center; gap: 3px; }
+  .add-pill--default { background: rgba(54,57,61,0.07); color: #636568; }
+  .add-pill--added   { background: rgba(46,94,24,0.09); color: #2e5e18; }
+
+  .tag-divider { display: inline-block; width: 1px; height: 11px; background: rgba(54,57,61,0.18); margin: 0 2px; vertical-align: middle; }
+
+  /* ─── BUILDER TRAY ─────────────────────────────────── */
+  .builder-tray { width: 308px; flex-shrink: 0; display: flex; flex-direction: column; background: #f9f9f7; }
+
+  /* Tabs */
+  .tray-tabs { display: flex; border-bottom: 1px solid rgba(54,57,61,0.10); flex-shrink: 0; background: #f0efeb; }
+  .tray-tab { flex: 1; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #9e9a91; cursor: pointer; border-bottom: 2px solid transparent; }
+  .tray-tab--active { color: #1a1a1a; border-bottom-color: #1a1a1a; background: #f9f9f7; }
+
+  /* New playlist panel */
+  .tray-new { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .tray-name-section { padding: 12px 16px 10px; border-bottom: 1px solid rgba(54,57,61,0.08); flex-shrink: 0; }
+  .tray-field-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9e9a91; margin-bottom: 4px; }
+  .tray-name-input { width: 100%; background: #fff; border: 1px solid rgba(54,57,61,0.18); border-radius: 8px; height: 32px; padding: 0 10px; font-size: 13px; font-weight: 600; color: #1a1a1a; display: flex; align-items: center; }
+  .tray-meta { font-size: 11px; color: #9e9a91; margin-top: 4px; }
+
+  .tray-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 16px; }
+  .tray-section-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9e9a91; margin-bottom: 6px; }
+
+  /* Slots */
+  .slot { height: 48px; border-radius: 9px; display: flex; align-items: center; gap: 9px; padding: 0 10px; margin-bottom: 5px; }
+  .slot--filled { background: #fff; border: 1px solid rgba(54,57,61,0.13); }
+  .slot--empty { background: transparent; border: 1.5px dashed rgba(54,57,61,0.22); }
+  .slot-num { font-size: 10.5px; font-weight: 700; color: #9e9a91; width: 13px; text-align: center; flex-shrink: 0; }
+  .slot-content { flex: 1; min-width: 0; }
+  .slot-name { font-size: 11.5px; font-weight: 600; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot-sub { font-size: 10px; color: #9e9a91; margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+  .slot-remove { width: 16px; height: 16px; border-radius: 4px; background: rgba(54,57,61,0.07); display: flex; align-items: center; justify-content: center; font-size: 9px; color: #9e9a91; font-weight: 700; flex-shrink: 0; }
+  .slot-add-label { font-size: 11.5px; color: #9e9a91; font-weight: 500; }
+
+  /* Assignment */
+  .assign-toggle { display: flex; background: rgba(54,57,61,0.07); border-radius: 8px; padding: 3px; gap: 2px; }
+  .assign-opt { flex: 1; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #9e9a91; cursor: pointer; }
+  .assign-opt--active { background: #fff; color: #1a1a1a; box-shadow: 0 1px 3px rgba(0,0,0,0.10); }
+
+  .assign-expanded { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .assign-expanded-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #9e9a91; }
+  .group-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .group-chip { height: 24px; padding: 0 9px; border-radius: 100px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .group-chip--default { background: rgba(54,57,61,0.07); color: #636568; }
+  .group-chip--active  { background: #1a1a1a; color: #fff; }
+
+  .assign-cta { width: 100%; height: 36px; background: #1a1a1a; color: #fff; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+  /* Saved playlists panel */
+  .tray-saved { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .tray-saved-search { padding: 10px 16px; border-bottom: 1px solid rgba(54,57,61,0.08); flex-shrink: 0; }
+  .saved-list { flex: 1; overflow-y: auto; padding: 4px 0 8px; }
+  .saved-item { padding: 10px 16px; border-bottom: 1px solid rgba(54,57,61,0.06); display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+  .saved-item:hover { background: rgba(54,57,61,0.03); }
+  .saved-item--active { background: rgba(54,57,61,0.05); }
+  .saved-item-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .saved-item-name { font-size: 12.5px; font-weight: 600; color: #1a1a1a; }
+  .saved-item-meta { font-size: 11px; color: #9e9a91; }
+  .status-dot-green { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2e5e18; margin-top: 5px; flex-shrink: 0; }
+  .status-dot-gray  { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #c8c5bc; margin-top: 5px; flex-shrink: 0; }
+
+  /* ─── COMPLETION SECTION ────────────────────────────── */
+  .completion-section {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px 24px;
+    gap: 14px;
+    background: #f4f3ef;
+    border-top: 2px solid rgba(54,57,61,0.10);
+  }
+
+  .completion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .completion-title-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .completion-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .progress-bar { width: 100px; height: 5px; background: rgba(54,57,61,0.12); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #2e5e18; border-radius: 100px; }
+  .progress-text { font-size: 12px; color: #636568; font-weight: 500; }
+
+  /* Search row */
+  .completion-search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .completion-search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .field-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #9e9a91;
+  }
+
+  .search-input-box {
+    height: 34px;
+    background: #fff;
+    border: 1px solid rgba(54,57,61,0.18);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .select-arrow {
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #9e9a91;
+    border-bottom: 2px solid #9e9a91;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    margin-top: -3px;
+  }
+
+  .search-input-text { font-size: 12.5px; color: #1a1a1a; font-weight: 500; flex: 1; }
+  .search-input-placeholder { font-size: 12px; color: #9e9a91; flex: 1; }
+
+  /* Roster table */
+  .roster-table {
+    background: #fff;
+    border: 1px solid rgba(54,57,61,0.11);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .roster-table-head {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1.2fr 1fr;
+    padding: 7px 16px;
+    background: rgba(54,57,61,0.04);
+    border-bottom: 1px solid rgba(54,57,61,0.08);
+  }
+
+  .roster-col-head { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #9e9a91; }
+
+  .roster-row {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1.2fr 1fr;
+    padding: 9px 16px;
+    border-bottom: 1px solid rgba(54,57,61,0.06);
+    align-items: center;
+  }
+  .roster-row:last-child { border-bottom: none; }
+  .roster-row--pending { background: rgba(54,57,61,0.015); }
+
+  .roster-name     { font-size: 12.5px; font-weight: 600; color: #1a1a1a; }
+  .roster-playlist { font-size: 12px; color: #636568; }
+  .roster-date     { font-size: 11.5px; color: #9e9a91; }
+
+  .status-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 100px; }
+  .status-pill--done    { background: rgba(46,94,24,0.10);  color: #2e5e18; }
+  .status-pill--pending { background: rgba(54,57,61,0.07);  color: #9e9a91; }
+
+  /* ── Annotations ── */
+  .annotations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .callout { background: #fff; border: 1px solid rgba(54,57,61,0.12); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .callout-label { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #fec62e; background: #1a1a1a; padding: 2px 8px; border-radius: 100px; align-self: flex-start; }
+  .callout-title { font-size: 12.5px; font-weight: 700; color: #1a1a1a; margin-top: 2px; }
+  .callout-body  { font-size: 11.5px; color: #636568; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <div class="label-badge">Layout Option B — v3</div>
+
+  <div class="shell">
+    <div class="accent-bar"></div>
+    <div class="shell-body">
+
+      <!-- Nav -->
+      <div class="nav">
+        <div class="nav-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <div class="nav-dot"><div class="dot-icon" style="width:14px;height:14px;border-radius:50%;"></div></div>
+        <div class="nav-dot"><div class="dot-icon" style="width:14px;height:10px;"></div></div>
+        <div class="nav-dot nav-dot--active"><div class="dot-icon" style="width:16px;height:10px;"></div></div>
+        <div class="nav-dot"><div class="dot-icon" style="width:14px;height:14px;border-radius:50%;"></div></div>
+        <div class="nav-dot"><div class="dot-icon"></div></div>
+      </div>
+
+      <!-- Main -->
+      <div class="main">
+        <div class="topbar">
+          <div class="breadcrumb">
+            <span>VR Training</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-active">Playlists</span>
+          </div>
+          <div class="topbar-right">
+            <div class="topbar-btn"></div>
+            <div class="topbar-btn"></div>
+            <div class="topbar-btn"></div>
+          </div>
+        </div>
+
+        <div class="content">
+
+          <!-- ═══ TWO-PANE ROW ══════════════════════════════ -->
+          <div class="twopane">
+
+            <!-- Catalog -->
+            <div class="catalog-pane">
+              <div class="catalog-search-area">
+                <div class="catalog-title-row">
+                  <span class="catalog-label">Scenario Catalog</span>
+                  <span class="catalog-count">104 scenarios</span>
+                </div>
+                <div class="search-bar">
+                  <div class="search-icon"></div>
+                  <span class="search-placeholder">Search by topic, scenario name, or training goal…</span>
+                </div>
+                <div class="filter-group">
+                  <div class="filter-row">
+                    <span class="filter-row-label">Topic</span>
+                    <div class="chip chip--active">All</div>
+                    <div class="chip chip--default">Use of Force</div>
+                    <div class="chip chip--default">De-escalation</div>
+                    <div class="chip chip--default">Traffic Stops</div>
+                    <div class="chip chip--default">Tactical</div>
+                    <div class="chip chip--default">+ more</div>
+                  </div>
+                  <div class="filter-row">
+                    <span class="filter-row-label">Equipment</span>
+                    <div class="chip chip--taser">⚡ Taser</div>
+                    <div class="chip chip--handgun">🔫 Handgun</div>
+                    <div class="chip chip--rifle">🎯 Rifle</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scenario-list">
+
+                <div class="scenario-row scenario-row--added">
+                  <div class="scenario-row-left">
+                    <span class="scenario-row-name">Domestic Disturbance I</span>
+                    <span class="scenario-row-desc">A noise complaint escalates into a domestic dispute requiring force decisions.</span>
+                    <div class="scenario-row-tags">
+                      <span class="badge badge--blue">vRBT</span>
+                      <span class="badge badge--gray">Use of Force</span>
+                      <span class="badge badge--gray">force threshold</span>
+                      <span class="tag-divider"></span>
+                      <span class="weapon-badge weapon-badge--taser">⚡ Taser</span>
+                      <span class="weapon-badge weapon-badge--handgun">🔫 Handgun</span>
+                    </div>
+                  </div>
+                  <div class="scenario-row-right">
+                    <span class="scenario-duration">15 min</span>
+                    <span class="add-pill add-pill--added">✓ Added</span>
+                  </div>
+                </div>
+
+                <div class="scenario-row">
+                  <div class="scenario-row-left">
+                    <span class="scenario-row-name">Traffic Stop I: Sovereign Citizen</span>
+                    <span class="scenario-row-desc">A routine stop escalates when the driver claims not to be subject to traffic law.</span>
+                    <div class="scenario-row-tags">
+                      <span class="badge badge--blue">vRBT</span>
+                      <span class="badge badge--gray">Traffic Stops</span>
+                      <span class="badge badge--gray">verbal de-escalation</span>
+                      <span class="tag-divider"></span>
+                      <span class="weapon-badge weapon-badge--taser">⚡ Taser</span>
+                      <span class="weapon-badge weapon-badge--handgun">🔫 Handgun</span>
+                    </div>
+                  </div>
+                  <div class="scenario-row-right">
+                    <span class="scenario-duration">12 min</span>
+                    <span class="add-pill add-pill--default">+ Add</span>
+                  </div>
+                </div>
+
+                <div class="scenario-row">
+                  <div class="scenario-row-left">
+                    <span class="scenario-row-name">Mental Health Crisis</span>
+                    <span class="scenario-row-desc">An individual in a psychotic episode requires crisis intervention without escalating to force.</span>
+                    <div class="scenario-row-tags">
+                      <span class="badge badge--green">Verbal Skills</span>
+                      <span class="badge badge--gray">De-escalation</span>
+                      <span class="badge badge--gray">crisis intervention</span>
+                      <span class="tag-divider"></span>
+                      <span class="weapon-badge weapon-badge--taser">⚡ Taser</span>
+                    </div>
+                  </div>
+                  <div class="scenario-row-right">
+                    <span class="scenario-duration">12 min</span>
+                    <span class="add-pill add-pill--default">+ Add</span>
+                  </div>
+                </div>
+
+                <div class="scenario-row scenario-row--added">
+                  <div class="scenario-row-left">
+                    <span class="scenario-row-name">Room Clearing</span>
+                    <span class="scenario-row-desc">Clear an unknown structure with limited information, making split-second threat assessments.</span>
+                    <div class="scenario-row-tags">
+                      <span class="badge badge--orange">Tactical Clearance</span>
+                      <span class="badge badge--gray">Tactical</span>
+                      <span class="badge badge--gray">threat ID</span>
+                      <span class="tag-divider"></span>
+                      <span class="weapon-badge weapon-badge--taser">⚡ Taser</span>
+                      <span class="weapon-badge weapon-badge--handgun">🔫 Handgun</span>
+                      <span class="weapon-badge weapon-badge--rifle">🎯 Rifle</span>
+                    </div>
+                  </div>
+                  <div class="scenario-row-right">
+                    <span class="scenario-duration">20 min</span>
+                    <span class="add-pill add-pill--added">✓ Added</span>
+                  </div>
+                </div>
+
+                <div class="scenario-row">
+                  <div class="scenario-row-left">
+                    <span class="scenario-row-name">Bar Altercation</span>
+                    <span class="scenario-row-desc">Multiple intoxicated individuals in a fight — manage the crowd and identify the aggressor.</span>
+                    <div class="scenario-row-tags">
+                      <span class="badge badge--blue">vRBT</span>
+                      <span class="badge badge--gray">Use of Force</span>
+                      <span class="badge badge--gray">crowd management</span>
+                      <span class="tag-divider"></span>
+                      <span class="weapon-badge weapon-badge--taser">⚡ Taser</span>
+                      <span class="weapon-badge weapon-badge--handgun">🔫 Handgun</span>
+                    </div>
+                  </div>
+                  <div class="scenario-row-right">
+                    <span class="scenario-duration">11 min</span>
+                    <span class="add-pill add-pill--default">+ Add</span>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- end catalog -->
+
+            <!-- Builder tray — showing NEW tab state -->
+            <div class="builder-tray">
+              <div class="tray-tabs">
+                <div class="tray-tab tray-tab--active">New Playlist</div>
+                <div class="tray-tab">Saved (4)</div>
+              </div>
+
+              <!-- New playlist panel -->
+              <div class="tray-new">
+                <div class="tray-name-section">
+                  <div class="tray-field-label">Playlist name</div>
+                  <div class="tray-name-input">Patrol Team — March</div>
+                  <div class="tray-meta">2 of 3 scenarios · 35 min total</div>
+                </div>
+
+                <div class="tray-body">
+
+                  <!-- Slots -->
+                  <div>
+                    <div class="tray-section-label">Scenarios</div>
+                    <div class="slot slot--filled">
+                      <span class="slot-num">1</span>
+                      <div class="slot-content">
+                        <div class="slot-name">Domestic Disturbance I</div>
+                        <div class="slot-sub"><span class="badge badge--blue" style="font-size:9px;padding:1px 5px;">vRBT</span><span>15 min</span></div>
+                      </div>
+                      <div class="slot-remove">✕</div>
+                    </div>
+                    <div class="slot slot--filled">
+                      <span class="slot-num">2</span>
+                      <div class="slot-content">
+                        <div class="slot-name">Room Clearing</div>
+                        <div class="slot-sub"><span class="badge badge--orange" style="font-size:9px;padding:1px 5px;">Tactical</span><span>20 min</span></div>
+                      </div>
+                      <div class="slot-remove">✕</div>
+                    </div>
+                    <div class="slot slot--empty">
+                      <span class="slot-num" style="opacity:0.4;">3</span>
+                      <span class="slot-add-label">+ Add scenario</span>
+                    </div>
+                  </div>
+
+                  <!-- Assignment + button together -->
+                  <div>
+                    <div class="tray-section-label">Assign to</div>
+                    <div class="assign-toggle">
+                      <div class="assign-opt">Everyone</div>
+                      <div class="assign-opt assign-opt--active">Group</div>
+                      <div class="assign-opt">Individual</div>
+                    </div>
+                    <div class="assign-expanded">
+                      <div class="assign-expanded-label">Select group</div>
+                      <div class="group-chips">
+                        <div class="group-chip group-chip--active">Patrol Division</div>
+                        <div class="group-chip group-chip--default">Tactical Team</div>
+                        <div class="group-chip group-chip--default">Traffic Unit</div>
+                        <div class="group-chip group-chip--default">Community Unit</div>
+                        <div class="group-chip group-chip--default">Training Division</div>
+                      </div>
+                    </div>
+
+                    <!-- Button lives right here, immediately after assignment -->
+                    <div style="margin-top:14px;">
+                      <div class="assign-cta">Assign Playlist</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div><!-- end builder tray -->
+
+          </div><!-- end .twopane -->
+
+          <!-- ═══ COMPLETION SECTION ════════════════════════ -->
+          <div class="completion-section">
+
+            <div class="completion-header">
+              <div class="completion-title-block">
+                <span class="completion-title">Completion</span>
+                <div class="progress-bar"><div class="progress-fill" style="width:61%;"></div></div>
+                <span class="progress-text">11 of 18 officers completed</span>
+              </div>
+            </div>
+
+            <!-- Dual search controls -->
+            <div class="completion-search-row">
+              <div class="completion-search-field">
+                <span class="field-label">Playlist</span>
+                <div class="search-input-box">
+                  <span class="search-input-text">Patrol Team — March</span>
+                  <div class="select-arrow"></div>
+                </div>
+              </div>
+              <div class="completion-search-field">
+                <span class="field-label">Search officer</span>
+                <div class="search-input-box">
+                  <div class="search-icon"></div>
+                  <span class="search-input-placeholder">Last name, first name…</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Roster table — Not started floated to top -->
+            <div class="roster-table">
+              <div class="roster-table-head">
+                <span class="roster-col-head">Officer</span>
+                <span class="roster-col-head">Playlist</span>
+                <span class="roster-col-head">Completed on</span>
+                <span class="roster-col-head">Status</span>
+              </div>
+
+              <!-- Not started first -->
+              <div class="roster-row roster-row--pending">
+                <span class="roster-name">Kim, Alex</span>
+                <span class="roster-playlist">Patrol Team — March</span>
+                <span class="roster-date">—</span>
+                <span class="status-pill status-pill--pending">Not started</span>
+              </div>
+              <div class="roster-row roster-row--pending">
+                <span class="roster-name">Reed, Taylor</span>
+                <span class="roster-playlist">Patrol Team — March</span>
+                <span class="roster-date">—</span>
+                <span class="status-pill status-pill--pending">Not started</span>
+              </div>
+              <div class="roster-row roster-row--pending">
+                <span class="roster-name">Torres, Miguel</span>
+                <span class="roster-playlist">Patrol Team — March</span>
+                <span class="roster-date">—</span>
+                <span class="status-pill status-pill--pending">Not started</span>
+              </div>
+
+              <!-- Completed -->
+              <div class="roster-row">
+                <span class="roster-name">Carter, James</span>
+                <span class="roster-playlist">Patrol Team — March</span>
+                <span class="roster-date">Mar 20, 2026</span>
+                <span class="status-pill status-pill--done">✓ Completed</span>
+              </div>
+              <div class="roster-row">
+                <span class="roster-name">Hollis, Derek</span>
+                <span class="roster-playlist">Patrol Team — March</span>
+                <span class="roster-date">Mar 19, 2026</span>
+                <span class="status-pill status-pill--done">✓ Completed</span>
+              </div>
+              <div class="roster-row">
+                <span class="roster-name">Nair, Priya</span>
+                <span class="roster-playlist">Patrol Team — March</span>
+                <span class="roster-date">Mar 18, 2026</span>
+                <span class="status-pill status-pill--done">✓ Completed</span>
+              </div>
+              <div class="roster-row">
+                <span class="roster-name">Santos, Maria</span>
+                <span class="roster-playlist">Patrol Team — March</span>
+                <span class="roster-date">Mar 17, 2026</span>
+                <span class="status-pill status-pill--done">✓ Completed</span>
+              </div>
+              <div class="roster-row">
+                <span class="roster-name">Washington, Dana</span>
+                <span class="roster-playlist">Patrol Team — March</span>
+                <span class="roster-date">Mar 21, 2026</span>
+                <span class="status-pill status-pill--done">✓ Completed</span>
+              </div>
+            </div>
+
+          </div><!-- end completion -->
+
+        </div><!-- end .content -->
+      </div><!-- end .main -->
+    </div><!-- end .shell-body -->
+  </div><!-- end .shell -->
+
+  <!-- Annotations -->
+  <div class="annotations">
+    <div class="callout">
+      <div class="callout-label">Structure</div>
+      <div class="callout-title">Completion sits right below the builder</div>
+      <div class="callout-body">No long scroll to find out who's done it. The Completion section is a distinct block — its own header, own search, own table — but right there in the same page flow.</div>
+    </div>
+    <div class="callout">
+      <div class="callout-label">Dual search</div>
+      <div class="callout-title">Filter by playlist + search by name</div>
+      <div class="callout-body">Playlist selector (dropdown) lets you switch between Patrol Team — March, Tactical Unit — Q1, Rookie Onboarding, etc. Officer name search filters the rows live as you type.</div>
+    </div>
+    <div class="callout">
+      <div class="callout-label">Saved tab</div>
+      <div class="callout-title">Search your playlists by name</div>
+      <div class="callout-body">The Saved tab now has a search field so you can find a playlist without scrolling through a long list. Each row shows assignment target + completion progress at a glance.</div>
+    </div>
+    <div class="callout">
+      <div class="callout-label">Roster order</div>
+      <div class="callout-title">Not started floated to the top</div>
+      <div class="callout-body">"Not started" rows surface first — the trainer sees exactly who still needs to do it before reading the completed names. Alphabetical within each group.</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

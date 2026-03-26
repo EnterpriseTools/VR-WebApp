@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VR Hub — Wireframes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ECEEF1;
+    min-height: 100vh;
+  }
+
+  /* ── Toolbar ── */
+  .toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: #1C1C1E; color: #fff;
+    display: flex; align-items: center; gap: 0;
+    height: 48px; padding: 0 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .toolbar-label {
+    font-size: 12px; font-weight: 600; color: #888;
+    margin-right: 16px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .screen-tabs {
+    display: flex; gap: 2px;
+  }
+  .screen-tab {
+    padding: 6px 14px; border-radius: 6px; border: none;
+    background: transparent; color: #aaa; font-size: 13px;
+    cursor: pointer; font-family: inherit; font-weight: 500;
+    transition: all 0.15s;
+  }
+  .screen-tab:hover { background: #2C2C2E; color: #fff; }
+  .screen-tab.active { background: #fff; color: #1C1C1E; }
+  .toolbar-note {
+    margin-left: auto; font-size: 11px; color: #666;
+    font-style: italic;
+  }
+
+  /* ── Screen container ── */
+  .screen { display: none; padding-top: 64px; min-height: 100vh; }
+  .screen.visible { display: block; }
+
+  /* ── Wireframe chrome ── */
+  .wf-label {
+    text-align: center; padding: 12px 0 6px;
+    font-size: 11px; font-weight: 700; color: #888;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  .browser-chrome {
+    max-width: 1280px; margin: 0 auto 32px;
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    border: 1.5px solid #C8CBD0;
+  }
+  .browser-bar {
+    background: #F0F0F0; padding: 10px 16px;
+    display: flex; align-items: center; gap: 10;
+    border-bottom: 1px solid #D0D0D0;
+  }
+  .browser-dots { display: flex; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; }
+  .dot-y { background: #FFBD2E; }
+  .dot-g { background: #28C840; }
+  .browser-url {
+    flex: 1; margin: 0 16px; background: #fff;
+    border: 1px solid #D0D0D0; border-radius: 6px;
+    padding: 4px 12px; font-size: 12px; color: #555;
+  }
+
+  /* ── App shell ── */
+  .app-shell { display: flex; background: #F4F6F9; min-height: 600px; }
+
+  /* Side nav */
+  .side-nav {
+    width: 52px; background: #0D1B2A; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px 0; gap: 6px;
+  }
+  .nav-logo {
+    width: 32px; height: 32px; border-radius: 6px;
+    background: #3D5A80; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 900; color: #fff;
+  }
+  .nav-item {
+    width: 38px; height: 38px; border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px;
+  }
+  .nav-item.active { background: rgba(255,255,255,0.15); }
+  .nav-icon { width: 20px; height: 3px; background: rgba(255,255,255,0.3); border-radius: 2px; }
+  .nav-icon-box {
+    width: 20px; height: 20px; border-radius: 4px;
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+  .nav-icon-vr {
+    width: 20px; height: 12px; border-radius: 10px;
+    border: 2px solid #fff;
+    position: relative;
+  }
+  .nav-label-tiny {
+    font-size: 7px; color: rgba(255,255,255,0.4); letter-spacing: 0.05em;
+  }
+
+  /* Page content */
+  .page-content { flex: 1; overflow: hidden; }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    padding: 10px 28px 0;
+    font-size: 11px; color: #888;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .bc-sep { color: #ccc; }
+  .bc-current { color: #444; font-weight: 600; }
+
+  /* Page header */
+  .page-header {
+    padding: 20px 28px 22px;
+    background: #fff;
+    border-bottom: 1px solid #DDE3EC;
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+  .page-header-left { display: flex; align-items: flex-start; gap: 14px; }
+  .page-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: #C8CBD0; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .page-icon-inner { width: 26px; height: 16px; border-radius: 8px; border: 2.5px solid #888; }
+  .page-title { font-size: 22px; font-weight: 800; color: #1A2233; line-height: 1.2; }
+  .page-desc {
+    margin-top: 5px; font-size: 13px; color: #666; line-height: 1.5;
+    max-width: 480px;
+  }
+  .btn-primary {
+    background: #3D5A80; color: #fff; border: none; border-radius: 8px;
+    padding: 10px 18px; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; gap: 6px; cursor: default;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .btn-secondary {
+    background: #fff; color: #3D5A80; border: 2px solid #3D5A80; border-radius: 8px;
+    padding: 8px 16px; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; gap: 6px; cursor: default;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .btn-icon { width: 16px; height: 16px; background: rgba(255,255,255,0.4); border-radius: 3px; }
+
+  /* Card grid */
+  .card-grid-area { padding: 24px 28px; }
+  .section-title {
+    font-size: 11px; font-weight: 700; color: #888;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .wf-card {
+    background: #fff; border-radius: 10px;
+    border: 1.5px solid #DDE3EC;
+    padding: 20px; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .wf-card.active-card {
+    border-color: #3D5A80;
+    box-shadow: 0 0 0 2px rgba(61,90,128,0.15);
+  }
+  .wf-card.active-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: #3D5A80;
+  }
+  .card-icon-box {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: #E8EBF0; margin-bottom: 12px;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 3px;
+  }
+  .card-icon-line { height: 3px; border-radius: 2px; background: #9AA3B0; }
+  .card-title { font-size: 14px; font-weight: 700; color: #1A2233; margin-bottom: 6px; }
+  .card-desc { font-size: 12px; color: #777; line-height: 1.5; }
+  .card-footer {
+    margin-top: 14px; padding-top: 10px; border-top: 1px solid #EEF0F4;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .card-tag {
+    font-size: 10px; font-weight: 700; color: #6B7A90;
+    background: #EEF0F4; padding: 2px 7px; border-radius: 100px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .card-arrow { font-size: 14px; color: #9AA3B0; }
+
+  /* Accordion */
+  .accordion-panel {
+    background: #fff; border-radius: 10px;
+    border: 1.5px solid #3D5A80;
+    margin: 0 28px 24px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(61,90,128,0.1);
+  }
+  .accordion-header {
+    padding: 14px 20px;
+    background: #EEF2F8;
+    border-bottom: 1px solid #DDE3EC;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .accordion-title { font-size: 14px; font-weight: 700; color: #1A2233; }
+  .accordion-subtitle { font-size: 12px; color: #777; margin-top: 2px; }
+  .accordion-row {
+    border-bottom: 1px solid #EEF0F4;
+    overflow: hidden;
+  }
+  .accordion-row:last-child { border-bottom: none; }
+  .accordion-row-header {
+    padding: 13px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: #fff;
+  }
+  .accordion-row-title { font-size: 13px; font-weight: 600; color: #2A3447; }
+  .accordion-chevron { font-size: 12px; color: #9AA3B0; }
+  .accordion-row-body {
+    padding: 0 20px 14px 20px;
+    background: #F8F9FB;
+    border-left: 3px solid #3D5A80;
+  }
+  .acc-body-line {
+    height: 8px; border-radius: 4px; background: #DDE3EC; margin-bottom: 6px;
+  }
+  .acc-body-line.short { width: 60%; }
+  .acc-body-line.med { width: 80%; }
+
+  /* Annotation bubbles */
+  .annotations { padding: 0 28px 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .annotation {
+    background: #FFF8E6; border: 1.5px solid #F0D060;
+    border-radius: 8px; padding: 8px 12px;
+    font-size: 11.5px; color: #5A4500; line-height: 1.4;
+    max-width: 280px;
+  }
+  .annotation strong { display: block; margin-bottom: 2px; color: #3A2D00; }
+
+  /* Axon Assist FAB */
+  .fab {
+    position: absolute; bottom: 20px; right: 20px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #3D5A80; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(61,90,128,0.4);
+  }
+  .fab-star {
+    width: 22px; height: 22px; background: rgba(255,255,255,0.9);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+  .fab-label {
+    position: absolute; bottom: 24px; right: 76px;
+    background: #1C1C1E; color: #fff; font-size: 10px; font-weight: 600;
+    padding: 4px 8px; border-radius: 5px; white-space: nowrap;
+  }
+
+  /* Inner page styles */
+  .inner-page-content { padding: 24px 28px; }
+  .back-link {
+    font-size: 12px; color: #3D5A80; font-weight: 600;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 4px;
+  }
+  .content-block {
+    background: #fff; border-radius: 10px; border: 1.5px solid #DDE3EC;
+    padding: 20px; margin-bottom: 16px;
+  }
+  .content-block-title {
+    font-size: 13px; font-weight: 700; color: #2A3447; margin-bottom: 12px;
+    padding-bottom: 8px; border-bottom: 1px solid #EEF0F4;
+  }
+  .table-row {
+    display: flex; gap: 12px; padding: 8px 0;
+    border-bottom: 1px solid #F4F6F9; align-items: center;
+  }
+  .table-row:last-child { border-bottom: none; }
+  .table-cell { height: 10px; border-radius: 5px; background: #E0E4EA; }
+  .table-cell.wide { flex: 2; }
+  .table-cell.med { flex: 1; }
+  .table-cell.narrow { width: 60px; }
+  .status-pill {
+    padding: 2px 8px; border-radius: 100px;
+    font-size: 10px; font-weight: 700; flex-shrink: 0;
+  }
+  .status-green { background: #D4EDDA; color: #1A6B35; }
+  .status-gray { background: #E8EBF0; color: #555; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi-card {
+    background: #fff; border-radius: 10px; border: 1.5px solid #DDE3EC;
+    padding: 16px; text-align: center;
+  }
+  .kpi-num { font-size: 28px; font-weight: 800; color: #1A2233; line-height: 1; }
+  .kpi-label { font-size: 11px; color: #888; margin-top: 4px; }
+
+  .chart-placeholder {
+    background: #F4F6F9; border-radius: 8px; border: 1.5px dashed #C8CBD0;
+    height: 140px; display: flex; align-items: center; justify-content: center;
+    color: #9AA3B0; font-size: 12px; font-style: italic;
+  }
+
+  /* Flow diagram */
+  .flow-diagram {
+    max-width: 1280px; margin: 0 auto 32px; padding: 0 16px;
+  }
+  .flow-title {
+    font-size: 13px; font-weight: 700; color: #555; margin-bottom: 16px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .flow-row { display: flex; align-items: flex-start; gap: 0; }
+  .flow-node {
+    background: #fff; border: 2px solid #C8CBD0; border-radius: 10px;
+    padding: 12px 16px; text-align: center; min-width: 120px;
+    font-size: 12px; font-weight: 600; color: #2A3447; flex-shrink: 0;
+  }
+  .flow-node.primary { border-color: #3D5A80; background: #EEF2F8; }
+  .flow-node.leaf { border-color: #C8CBD0; background: #F8F9FB; font-weight: 500; }
+  .flow-node.accent { border-color: #3D5A80; background: #3D5A80; color: #fff; }
+  .flow-arrow {
+    display: flex; align-items: center; padding: 0 6px;
+    font-size: 18px; color: #C8CBD0; padding-top: 14px;
+  }
+  .flow-col { display: flex; flex-direction: column; gap: 8px; }
+  .flow-branch {
+    display: flex; flex-direction: column; gap: 8px; position: relative;
+  }
+  .flow-branch-item { display: flex; align-items: center; gap: 0; }
+  .flow-branch-line {
+    width: 20px; height: 2px; background: #C8CBD0; flex-shrink: 0; margin-right: 6px;
+  }
+
+  .divider { height: 1px; background: #DDE3EC; margin: 0 28px 20px; }
+
+  /* Help page */
+  .help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+  .help-card {
+    background: #fff; border-radius: 10px; border: 1.5px solid #DDE3EC;
+    padding: 16px;
+  }
+  .help-card-icon {
+    width: 32px; height: 32px; background: #E8EBF0; border-radius: 6px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .help-card-icon-inner { width: 16px; height: 3px; background: #9AA3B0; border-radius: 2px; }
+  .help-card-title { font-size: 13px; font-weight: 700; color: #2A3447; margin-bottom: 6px; }
+  .help-card-link {
+    font-size: 11px; color: #3D5A80; margin-bottom: 3px; font-weight: 500;
+  }
+
+  /* Assist panel open state */
+  .assist-panel {
+    position: absolute; bottom: 78px; right: 20px; width: 300px;
+    background: #fff; border-radius: 10px;
+    border: 1.5px solid #DDE3EC;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.14);
+    overflow: hidden;
+  }
+  .assist-panel-header {
+    background: #3D5A80; padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .assist-panel-title { color: #fff; font-size: 13px; font-weight: 700; }
+  .assist-msg {
+    padding: 10px 12px; background: #F4F6F9;
+    font-size: 11.5px; color: #555; line-height: 1.5; border-bottom: 1px solid #EEF0F4;
+  }
+  .assist-input-row {
+    padding: 8px 10px; display: flex; gap: 6px; align-items: center;
+  }
+  .assist-input-bar {
+    flex: 1; height: 30px; background: #F4F6F9;
+    border: 1px solid #DDE3EC; border-radius: 6px;
+  }
+  .assist-send { width: 30px; height: 30px; background: #3D5A80; border-radius: 6px; }
+
+  .relative { position: relative; }
+</style>
+</head>
+<body>
+
+<!-- ── Toolbar ── -->
+<div class="toolbar">
+  <span class="toolbar-label">VR Hub</span>
+  <div class="screen-tabs">
+    <button class="screen-tab active" onclick="showScreen('hub')">① Hub Landing</button>
+    <button class="screen-tab" onclick="showScreen('configure')">② Configure Training</button>
+    <button class="screen-tab" onclick="showScreen('aar')">③ After Action Reviews</button>
+    <button class="screen-tab" onclick="showScreen('assist')">④ Axon Assist</button>
+    <button class="screen-tab" onclick="showScreen('flow')">⑤ Site Flow</button>
+  </div>
+  <span class="toolbar-note">Wireframes · Information Architecture · VR Hub v0.1</span>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     SCREEN 1 — Hub Landing
+     ════════════════════════════════════════════════════ -->
+<div class="screen visible" id="screen-hub">
+  <div class="wf-label">Screen 1 of 5 · VR Hub — Landing Page</div>
+
+  <div class="browser-chrome">
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      </div>
+      <div class="browser-url">evidence.com/vr-hub</div>
+    </div>
+
+    <div class="app-shell relative">
+
+      <!-- Side nav -->
+      <div class="side-nav">
+        <div class="nav-logo">A</div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+        <div class="nav-item active"><div class="nav-icon-vr"></div></div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+        <div style="margin-top:4px;"><span class="nav-label-tiny">nav</span></div>
+      </div>
+
+      <!-- Main content -->
+      <div class="page-content">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+          evidence.com <span class="bc-sep">›</span>
+          <span class="bc-current">VR Hub</span>
+        </div>
+
+        <!-- Header -->
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-icon"><div class="page-icon-inner"></div></div>
+            <div>
+              <div class="page-title">VR Hub</div>
+              <div class="page-desc">Manage VR training content, review performance, configure scenarios, and track outcomes across your agency.</div>
+            </div>
+          </div>
+          <div class="btn-primary">
+            <div class="btn-icon"></div>
+            Get QR Code
+          </div>
+        </div>
+
+        <!-- Card grid -->
+        <div class="card-grid-area">
+          <div class="section-title">Jump to a section</div>
+          <div class="card-grid">
+
+            <!-- Card 1 -->
+            <div class="wf-card">
+              <div class="card-icon-box">
+                <div class="card-icon-line" style="width:22px"></div>
+                <div class="card-icon-line" style="width:16px"></div>
+                <div class="card-icon-line" style="width:20px"></div>
+              </div>
+              <div class="card-title">After Action Reviews</div>
+              <div class="card-desc">Review completed VR sessions, performance outcomes, and access coaching feedback.</div>
+              <div class="card-footer">
+                <div class="card-tag">Reviews</div>
+                <div class="card-arrow">›</div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="wf-card">
+              <div class="card-icon-box">
+                <div style="width:20px;height:14px;border:2px solid #9AA3B0;border-radius:2px;margin-bottom:2px;"></div>
+                <div class="card-icon-line" style="width:14px"></div>
+              </div>
+              <div class="card-title">CMS</div>
+              <div class="card-desc">Push VR content and playlists to headset devices across your fleet.</div>
+              <div class="card-footer">
+                <div class="card-tag">Content</div>
+                <div class="card-arrow">›</div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="wf-card">
+              <div class="card-icon-box">
+                <div class="card-icon-line" style="width:22px"></div>
+                <div class="card-icon-line" style="width:18px"></div>
+                <div style="width:10px;height:10px;border-radius:50%;border:2px solid #9AA3B0;"></div>
+              </div>
+              <div class="card-title">Playlists</div>
+              <div class="card-desc">Build training playlists from VR scenarios. Push assembled playlists via CMS.</div>
+              <div class="card-footer">
+                <div class="card-tag">Playlists</div>
+                <div class="card-arrow">›</div>
+              </div>
+            </div>
+
+            <!-- Card 4 — Configure (active state) -->
+            <div class="wf-card active-card">
+              <div class="card-icon-box">
+                <div style="width:16px;height:16px;border-radius:50%;border:2px solid #3D5A80;"></div>
+              </div>
+              <div class="card-title">Configure Training</div>
+              <div class="card-desc">Customize scenarios: Range Skills, vRBT, Prompt to Scenario, T3 Builder.</div>
+              <div class="card-footer">
+                <div class="card-tag" style="background:#EEF2F8;color:#3D5A80;">Accordion ↕</div>
+                <div class="card-arrow" style="color:#3D5A80;">↓</div>
+              </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="wf-card">
+              <div class="card-icon-box">
+                <div style="width:22px;height:2px;background:#9AA3B0;border-radius:2px;margin-bottom:4px;"></div>
+                <div style="width:14px;height:10px;border-left:2px solid #9AA3B0;border-bottom:2px solid #9AA3B0;transform:skew(-10deg);margin-bottom:2px;"></div>
+              </div>
+              <div class="card-title">Insights</div>
+              <div class="card-desc">Training trends, activity data, and performance analytics connected to TREND.</div>
+              <div class="card-footer">
+                <div class="card-tag">Analytics</div>
+                <div class="card-arrow">›</div>
+              </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="wf-card">
+              <div class="card-icon-box">
+                <div style="width:18px;height:18px;border-radius:50%;border:2px solid #9AA3B0;display:flex;align-items:center;justify-content:center;">
+                  <div style="width:2px;height:8px;background:#9AA3B0;border-radius:1px;"></div>
+                </div>
+              </div>
+              <div class="card-title">Help &amp; Resources</div>
+              <div class="card-desc">Release notes, documentation links, and Axon Assist AI chatbot for VR support.</div>
+              <div class="card-footer">
+                <div class="card-tag">Support</div>
+                <div class="card-arrow">›</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Axon Assist FAB -->
+        <div class="fab" style="bottom:20px;right:20px;">
+          <div class="fab-star"></div>
+        </div>
+        <div class="fab-label">Axon Assist</div>
+
+      </div><!-- end page-content -->
+    </div><!-- end app-shell -->
+  </div><!-- end browser-chrome -->
+
+  <!-- Annotations -->
+  <div class="annotations">
+    <div class="annotation"><strong>① Page Header</strong>Always-visible title, description, and primary "Get QR Code" CTA for headset login.</div>
+    <div class="annotation"><strong>② Card Grid</strong>6 cards in a 3-col grid. Each navigates to its own sub-page, except Configure Training.</div>
+    <div class="annotation"><strong>③ Configure Training Card</strong>Clicking this expands an accordion panel inline below the grid — it does NOT navigate away.</div>
+    <div class="annotation"><strong>④ Axon Assist FAB</strong>Persistent floating button on every VR Hub page. Opens a chat panel for VR docs search.</div>
+    <div class="annotation"><strong>⑤ Side Nav</strong>Existing evidence.com navigation — VR tab is active. Not part of VR Hub design.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     SCREEN 2 — Configure Training (Accordion)
+     ════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-configure">
+  <div class="wf-label">Screen 2 of 5 · Configure Training — Accordion Expanded (inline on Hub page)</div>
+
+  <div class="browser-chrome">
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      </div>
+      <div class="browser-url">evidence.com/vr-hub</div>
+    </div>
+    <div class="app-shell relative">
+      <div class="side-nav">
+        <div class="nav-logo">A</div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+        <div class="nav-item active"><div class="nav-icon-vr"></div></div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+      </div>
+      <div class="page-content">
+        <div class="breadcrumb">
+          evidence.com <span class="bc-sep">›</span>
+          <span class="bc-current">VR Hub</span>
+        </div>
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-icon"><div class="page-icon-inner"></div></div>
+            <div>
+              <div class="page-title">VR Hub</div>
+              <div class="page-desc">Manage VR training content, review performance, configure scenarios, and track outcomes.</div>
+            </div>
+          </div>
+          <div class="btn-primary"><div class="btn-icon"></div>Get QR Code</div>
+        </div>
+
+        <!-- Compact card row (scrolled, cards compressed) -->
+        <div class="card-grid-area" style="padding-bottom:12px;">
+          <div class="card-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;">
+            <div class="wf-card" style="padding:14px;"><div class="card-title" style="font-size:12px;">After Action Reviews</div></div>
+            <div class="wf-card" style="padding:14px;"><div class="card-title" style="font-size:12px;">CMS</div></div>
+            <div class="wf-card" style="padding:14px;"><div class="card-title" style="font-size:12px;">Playlists</div></div>
+            <div class="wf-card active-card" style="padding:14px;"><div class="card-title" style="font-size:12px;color:#3D5A80;">Configure Training ↓</div></div>
+            <div class="wf-card" style="padding:14px;"><div class="card-title" style="font-size:12px;">Insights</div></div>
+            <div class="wf-card" style="padding:14px;"><div class="card-title" style="font-size:12px;">Help &amp; Resources</div></div>
+          </div>
+        </div>
+
+        <!-- Accordion panel -->
+        <div class="accordion-panel">
+          <div class="accordion-header">
+            <div>
+              <div class="accordion-title">Configure Training</div>
+              <div class="accordion-subtitle">Expand a section to configure training parameters</div>
+            </div>
+            <div style="font-size:12px;color:#888;">✕ Close</div>
+          </div>
+
+          <!-- Row 1 — Open -->
+          <div class="accordion-row">
+            <div class="accordion-row-header">
+              <div class="accordion-row-title">Range Skill Configuration</div>
+              <div class="accordion-chevron">▲</div>
+            </div>
+            <div class="accordion-row-body">
+              <div style="margin-bottom:8px;"></div>
+              <div class="acc-body-line med"></div>
+              <div class="acc-body-line short"></div>
+              <div class="acc-body-line med"></div>
+              <div style="margin-top:10px;display:flex;gap:8px;">
+                <div style="height:28px;width:80px;background:#3D5A80;border-radius:6px;"></div>
+                <div style="height:28px;width:80px;background:#E8EBF0;border-radius:6px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2 — Closed -->
+          <div class="accordion-row">
+            <div class="accordion-row-header">
+              <div class="accordion-row-title">vRBT Configuration</div>
+              <div class="accordion-chevron">▼</div>
+            </div>
+          </div>
+
+          <!-- Row 3 — Closed -->
+          <div class="accordion-row">
+            <div class="accordion-row-header">
+              <div class="accordion-row-title">Prompt to Scenario</div>
+              <div class="accordion-chevron">▼</div>
+            </div>
+          </div>
+
+          <!-- Row 4 — Closed, coming soon -->
+          <div class="accordion-row">
+            <div class="accordion-row-header">
+              <div>
+                <div class="accordion-row-title">T3 Scenario Builder</div>
+                <div style="font-size:10px;color:#B06000;font-weight:600;margin-top:1px;">Coming Soon</div>
+              </div>
+              <div class="accordion-chevron" style="opacity:0.4;">▼</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fab" style="bottom:20px;right:20px;"><div class="fab-star"></div></div>
+        <div class="fab-label">Axon Assist</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation"><strong>Inline expansion</strong>Clicking "Configure Training" does not navigate — it expands this accordion panel directly below the card grid on the same page.</div>
+    <div class="annotation"><strong>One section open at a time</strong>Only one accordion row is open at a time. Clicking another closes the current one.</div>
+    <div class="annotation"><strong>T3 Scenario Builder</strong>Shown as disabled/coming soon — still visible so users know it's on the roadmap.</div>
+    <div class="annotation"><strong>URL stays the same</strong>evidence.com/vr-hub — no navigation occurs when the accordion opens.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     SCREEN 3 — After Action Reviews (inner page)
+     ════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-aar">
+  <div class="wf-label">Screen 3 of 5 · After Action Reviews — Inner Page</div>
+
+  <div class="browser-chrome">
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      </div>
+      <div class="browser-url">evidence.com/vr-hub/after-action-reviews</div>
+    </div>
+    <div class="app-shell relative">
+      <div class="side-nav">
+        <div class="nav-logo">A</div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+        <div class="nav-item active"><div class="nav-icon-vr"></div></div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+      </div>
+      <div class="page-content">
+
+        <div class="breadcrumb">
+          evidence.com <span class="bc-sep">›</span>
+          VR Hub <span class="bc-sep">›</span>
+          <span class="bc-current">After Action Reviews</span>
+        </div>
+
+        <div class="page-header">
+          <div class="page-header-left">
+            <div>
+              <div class="back-link">← Back to VR Hub</div>
+              <div class="page-title" style="font-size:20px;">After Action Reviews</div>
+              <div class="page-desc">Review completed VR training sessions, performance outcomes, and coaching notes.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <div class="btn-secondary">Filter</div>
+            <div class="btn-primary"><div class="btn-icon"></div>Export</div>
+          </div>
+        </div>
+
+        <div class="inner-page-content">
+          <!-- KPI row -->
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-num">142</div><div class="kpi-label">Sessions this month</div></div>
+            <div class="kpi-card"><div class="kpi-num">87%</div><div class="kpi-label">Avg. completion rate</div></div>
+            <div class="kpi-card"><div class="kpi-num">24</div><div class="kpi-label">Officers trained</div></div>
+            <div class="kpi-card"><div class="kpi-num">3.4h</div><div class="kpi-label">Avg. session time</div></div>
+          </div>
+
+          <!-- Sessions table -->
+          <div class="content-block">
+            <div class="content-block-title">Recent Sessions</div>
+            <div class="table-row" style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.06em;">
+              <div class="table-cell wide" style="background:none;height:auto;">Officer</div>
+              <div class="table-cell med" style="background:none;height:auto;">Scenario</div>
+              <div class="table-cell narrow" style="background:none;height:auto;">Date</div>
+              <div class="table-cell narrow" style="background:none;height:auto;">Score</div>
+              <div style="width:70px;font-size:10px;font-weight:700;color:#888;text-transform:uppercase;">Status</div>
+            </div>
+            <div class="table-row"><div class="table-cell wide"></div><div class="table-cell med"></div><div class="table-cell narrow"></div><div class="table-cell narrow"></div><div class="status-pill status-green">Complete</div></div>
+            <div class="table-row"><div class="table-cell wide"></div><div class="table-cell med"></div><div class="table-cell narrow"></div><div class="table-cell narrow"></div><div class="status-pill status-green">Complete</div></div>
+            <div class="table-row"><div class="table-cell wide"></div><div class="table-cell med"></div><div class="table-cell narrow"></div><div class="table-cell narrow"></div><div class="status-pill status-gray">In Review</div></div>
+            <div class="table-row"><div class="table-cell wide"></div><div class="table-cell med"></div><div class="table-cell narrow"></div><div class="table-cell narrow"></div><div class="status-pill status-green">Complete</div></div>
+          </div>
+
+          <!-- Coaching notes placeholder -->
+          <div class="content-block">
+            <div class="content-block-title">Coaching &amp; Feedback</div>
+            <div class="chart-placeholder">[ Coaching notes and feedback panel ]</div>
+          </div>
+        </div>
+
+        <div class="fab" style="bottom:20px;right:20px;"><div class="fab-star"></div></div>
+        <div class="fab-label">Axon Assist</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation"><strong>Breadcrumb</strong>Always shows path back to VR Hub. "← Back" link also available under the page title.</div>
+    <div class="annotation"><strong>KPI strip</strong>Top-level numbers at a glance — same pattern can be reused across Insights and other data pages.</div>
+    <div class="annotation"><strong>Inner page URL</strong>/vr-hub/after-action-reviews — clean nested routing under the VR Hub parent.</div>
+    <div class="annotation"><strong>Axon Assist</strong>Still present on inner pages — persistent across the entire VR Hub, not just the hub landing.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     SCREEN 4 — Axon Assist Panel Open
+     ════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-assist">
+  <div class="wf-label">Screen 4 of 5 · Axon Assist — Chat Panel Open (global, any page)</div>
+
+  <div class="browser-chrome">
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      </div>
+      <div class="browser-url">evidence.com/vr-hub/insights</div>
+    </div>
+    <div class="app-shell relative">
+      <div class="side-nav">
+        <div class="nav-logo">A</div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+        <div class="nav-item active"><div class="nav-icon-vr"></div></div>
+        <div class="nav-item"><div class="nav-icon-box"></div></div>
+      </div>
+      <div class="page-content">
+        <div class="breadcrumb">evidence.com <span class="bc-sep">›</span> VR Hub <span class="bc-sep">›</span> <span class="bc-current">Insights</span></div>
+        <div class="page-header">
+          <div class="page-header-left">
+            <div>
+              <div class="back-link">← Back to VR Hub</div>
+              <div class="page-title" style="font-size:20px;">Insights</div>
+              <div class="page-desc">Training trends, activity data, and performance analytics.</div>
+            </div>
+          </div>
+        </div>
+        <div class="inner-page-content">
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-num">↑12%</div><div class="kpi-label">Training activity</div></div>
+            <div class="kpi-card"><div class="kpi-num">34</div><div class="kpi-label">Active officers</div></div>
+            <div class="kpi-card"><div class="kpi-num">6</div><div class="kpi-label">Scenarios run</div></div>
+            <div class="kpi-card"><div class="kpi-num">91%</div><div class="kpi-label">Completion rate</div></div>
+          </div>
+          <div class="content-block">
+            <div class="content-block-title">Training Activity Over Time</div>
+            <div class="chart-placeholder">[ Line / bar chart — connected to TREND data ]</div>
+          </div>
+        </div>
+
+        <!-- Axon Assist panel OPEN -->
+        <div class="assist-panel">
+          <div class="assist-panel-header">
+            <div class="assist-panel-title">⭐ Axon Assist · VR Docs</div>
+            <div style="color:rgba(255,255,255,0.6);font-size:12px;">✕</div>
+          </div>
+          <div class="assist-msg">Hi! I can help you find answers across all VR Hub documentation. What do you need?</div>
+          <div style="padding:8px 12px;">
+            <div style="background:#fff;border:1px solid #DDE3EC;border-radius:6px;padding:7px 10px;font-size:11px;color:#3D5A80;margin-bottom:6px;">How do I push a playlist to devices?</div>
+          </div>
+          <div class="assist-msg" style="border-top:1px solid #EEF0F4;">To push a playlist: go to Playlists, build your playlist, then click "Send to CMS"...</div>
+          <div class="assist-input-row">
+            <div class="assist-input-bar"></div>
+            <div class="assist-send"></div>
+          </div>
+        </div>
+
+        <!-- FAB (active state) -->
+        <div class="fab" style="bottom:20px;right:20px;background:#1C3A5C;">
+          <div style="width:16px;height:2px;background:#fff;border-radius:2px;transform:rotate(45deg) translate(5px,5px);"></div>
+          <div style="width:16px;height:2px;background:#fff;border-radius:2px;transform:rotate(-45deg) translate(-1px,1px);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotations">
+    <div class="annotation"><strong>Persistent on all pages</strong>Axon Assist appears on every VR Hub page — hub landing, inner pages, everywhere.</div>
+    <div class="annotation"><strong>Searches VR docs only</strong>Scoped to all VR Hub documentation — not a general-purpose chatbot.</div>
+    <div class="annotation"><strong>Panel behavior</strong>FAB toggles the chat panel open/closed. Panel overlays page content without blocking navigation.</div>
+    <div class="annotation"><strong>Placement</strong>Bottom-right corner — consistent position across all pages, no layout shift.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════
+     SCREEN 5 — Site Flow Diagram
+     ════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-flow">
+  <div class="wf-label">Screen 5 of 5 · VR Hub — Site Map &amp; Navigation Flow</div>
+
+  <div class="flow-diagram">
+    <div style="background:#fff;border-radius:12px;border:1.5px solid #DDE3EC;padding:32px;box-shadow:0 4px 20px rgba(0,0,0,0.07);">
+      <div class="flow-title">Navigation Architecture</div>
+
+      <!-- Row 1: Entry point -->
+      <div style="display:flex;align-items:center;gap:0;margin-bottom:32px;">
+        <div class="flow-node accent" style="min-width:160px;">evidence.com<br><span style="font-size:10px;opacity:0.8;">Side Nav → VR tab</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node primary" style="min-width:180px;font-size:14px;padding:16px 20px;">
+          <div style="font-size:11px;color:#888;margin-bottom:4px;font-weight:500;">LANDING</div>
+          VR Hub
+          <div style="font-size:10px;color:#3D5A80;margin-top:4px;">/vr-hub</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:24px;height:1px;background:#C8CBD0;"></div>
+            <div class="flow-node leaf" style="min-width:180px;">After Action Reviews<div style="font-size:10px;color:#888;">/vr-hub/after-action-reviews</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:24px;height:1px;background:#C8CBD0;"></div>
+            <div class="flow-node leaf" style="min-width:180px;">CMS<div style="font-size:10px;color:#888;">/vr-hub/cms</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:24px;height:1px;background:#C8CBD0;"></div>
+            <div class="flow-node leaf" style="min-width:180px;">Playlists → CMS<div style="font-size:10px;color:#888;">/vr-hub/playlists</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:24px;height:1px;background:#3D5A80;"></div>
+            <div class="flow-node" style="min-width:180px;border-color:#3D5A80;background:#EEF2F8;">Configure Training ↕<div style="font-size:10px;color:#3D5A80;">Accordion (same page)</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:24px;height:1px;background:#C8CBD0;"></div>
+            <div class="flow-node leaf" style="min-width:180px;">Insights<div style="font-size:10px;color:#888;">/vr-hub/insights</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:24px;height:1px;background:#C8CBD0;"></div>
+            <div class="flow-node leaf" style="min-width:180px;">Help &amp; Resources<div style="font-size:10px;color:#888;">/vr-hub/help</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configure Training sub-tree -->
+      <div style="margin-bottom:32px;padding:20px;background:#F4F6F9;border-radius:10px;border:1.5px dashed #3D5A80;">
+        <div style="font-size:11px;font-weight:700;color:#3D5A80;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;">Configure Training — Accordion Sub-Sections (inline, no navigation)</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <div class="flow-node leaf" style="min-width:160px;border-color:#3D5A80;">Range Skill Config<div style="font-size:10px;color:#888;">Accordion row 1</div></div>
+          <div class="flow-arrow" style="padding-top:10px;">↕</div>
+          <div class="flow-node leaf" style="min-width:160px;border-color:#3D5A80;">vRBT Configuration<div style="font-size:10px;color:#888;">Accordion row 2</div></div>
+          <div class="flow-arrow" style="padding-top:10px;">↕</div>
+          <div class="flow-node leaf" style="min-width:160px;border-color:#3D5A80;">Prompt to Scenario<div style="font-size:10px;color:#888;">Accordion row 3</div></div>
+          <div class="flow-arrow" style="padding-top:10px;">↕</div>
+          <div class="flow-node leaf" style="min-width:160px;border-color:#C8CBD0;opacity:0.6;">T3 Scenario Builder<div style="font-size:10px;color:#B06000;">Coming Soon</div></div>
+        </div>
+      </div>
+
+      <!-- Playlists → CMS link -->
+      <div style="margin-bottom:32px;padding:20px;background:#F4F6F9;border-radius:10px;border:1.5px dashed #888;">
+        <div style="font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;">Cross-Section Link</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="flow-node leaf">Playlists</div>
+          <div class="flow-arrow">→</div>
+          <div style="font-size:12px;color:#555;font-style:italic;">"Send to CMS" action links through to CMS</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node leaf">CMS</div>
+        </div>
+      </div>
+
+      <!-- Axon Assist -->
+      <div style="padding:20px;background:#EEF2F8;border-radius:10px;border:1.5px solid #3D5A80;">
+        <div style="font-size:11px;font-weight:700;color:#3D5A80;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">⭐ Axon Assist — Global (every page)</div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div class="flow-node primary">VR Hub</div>
+          <div class="flow-node primary">After Action Reviews</div>
+          <div class="flow-node primary">CMS</div>
+          <div class="flow-node primary">Playlists</div>
+          <div class="flow-node primary">Configure Training</div>
+          <div class="flow-node primary">Insights</div>
+          <div class="flow-node primary">Help &amp; Resources</div>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:#3D5A80;">↑ Axon Assist chat panel available on all of these pages via persistent FAB button</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+  function showScreen(name) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.screen-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('screen-' + name).classList.add('visible');
+    event.currentTarget.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>

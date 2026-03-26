@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "skills": {
+    "spark-assist-feedback": {
+      "source": "axon-platform/design-system-marketplace",
+      "sourceType": "github",
+      "computedHash": "ded536ec56cd82375c9694e2745a3d664439870422ea20f7821a231ee65e829c"
+    },
+    "spark-create": {
+      "source": "axon-platform/design-system-marketplace",
+      "sourceType": "github",
+      "computedHash": "459216296a2f4cb874acab5ab585529e1d8ea087d73c0f7d8ff56c5fe63f2b06"
+    },
+    "spark-init": {
+      "source": "axon-platform/design-system-marketplace",
+      "sourceType": "github",
+      "computedHash": "86eb9e147309c46e37b3ce67b075b7593e5d315b6b64a63630f06843858440a4"
+    },
+    "spark-migrate": {
+      "source": "axon-platform/design-system-marketplace",
+      "sourceType": "github",
+      "computedHash": "94e9a2753431d409e9a83bbec4619a982c09f6bab72a8cf0b000e8b353fec776"
+    },
+    "spark-migrate-plan": {
+      "source": "axon-platform/design-system-marketplace",
+      "sourceType": "github",
+      "computedHash": "5137c1ccc8057b035674400077c2336ecfacb43d91df4816131c05b96657467d"
+    },
+    "spark-prototype": {
+      "source": "axon-platform/design-system-marketplace",
+      "sourceType": "github",
+      "computedHash": "db0aad6a1026c4481a608626428dc13acaf013dbcef0bdfc8f7b2e7c03c9ff6a"
+    },
+    "spark-prototype-decode": {
+      "source": "axon-platform/design-system-marketplace",
+      "sourceType": "github",
+      "computedHash": "24c7ed11f295ddca38cfa8cf71be47d789b14f49a3bd891f7475168edc6ad626"
+    },
+    "spark-upgrade": {
+      "source": "axon-platform/design-system-marketplace",
+      "sourceType": "github",
+      "computedHash": "55ca42d7bf7038c96e20308603e4c07e424f7624006384f6bd28c254240ccec4"
+    }
+  }
+}
